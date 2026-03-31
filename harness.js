@@ -189,8 +189,8 @@ async function runTest(schema, externalSchemas, instance, assertions) {
 async function runAll() {
 
   console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-  console.log("🧪 Annotation Test Harness — @hyperjump/json-schema")
-  console.log("📌 Testing against: draft-2020-12")
+  console.log(" Annotation Test Harness — @hyperjump/json-schema")
+  console.log(" Testing against: draft-2020-12")
   console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n")
 
   let totalTests   = 0
@@ -208,18 +208,18 @@ async function runAll() {
     const fileData = JSON.parse(fs.readFileSync(filepath, "utf-8"))
 
     if (!fileData.suite || !Array.isArray(fileData.suite)) {
-      console.log(`  ⏭️  Skipping ${filename} (no suite array found)`)
+      console.log(`   Skipping ${filename} (no suite array found)`)
       continue
     }
 
-    console.log(`\n📄 ${filename} — ${fileData.description}`)
+    console.log(`\n ${filename} — ${fileData.description}`)
 
     for (const testCase of fileData.suite) {
 
       if (!isCompatible(testCase.compatibility)) {
         const count = testCase.tests?.length ?? 0
         console.log(
-          `  ⏭️  Skipped: "${testCase.description}"` +
+          `    Skipped: "${testCase.description}"` +
           ` (compatibility: "${testCase.compatibility}", ${count} test${count !== 1 ? "s" : ""})`
         )
         skippedTests += count
@@ -238,10 +238,10 @@ async function runAll() {
 
         if (result.passed) {
           passedTests++
-          console.log(`  ✅ ${testCase.description}`)
+          console.log(`   ${testCase.description}`)
         } else {
           failedTests++
-          console.log(`  ❌ ${testCase.description}`)
+          console.log(`   ${testCase.description}`)
 
           failures.push({
             file:          filename,
@@ -262,27 +262,27 @@ async function runAll() {
   //     FINAL REPORT 
 
   console.log("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-  console.log("📊 RESULTS")
+  console.log(" RESULTS")
   console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-  console.log(`✅ Passed  : ${passedTests}`)
-  console.log(`❌ Failed  : ${failedTests}`)
-  console.log(`⏭️  Skipped : ${skippedTests}`)
-  console.log(`📝 Total   : ${totalTests}`)
+  console.log(` Passed  : ${passedTests}`)
+  console.log(` Failed  : ${failedTests}`)
+  console.log(` Skipped : ${skippedTests}`)
+  console.log(` Total   : ${totalTests}`)
 
   const score = totalTests > 0
     ? ((passedTests / totalTests) * 100).toFixed(1)
     : "0.0"
-  console.log(`📈 Score   : ${score}%`)
+  console.log(` Score   : ${score}%`)
 
   //    Failure details 
 
   if (failures.length > 0) {
     console.log("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-    console.log("❌ FAILURE DETAILS")
+    console.log(" FAILURE DETAILS")
     console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 
     for (const f of failures) {
-      console.log(`\n📄 File     : ${f.file}`)
+      console.log(`\n File     : ${f.file}`)
       console.log(`   Test     : "${f.testCase}"`)
 
       if (f.error) {
@@ -318,11 +318,11 @@ async function runAll() {
     failures
   }, null, 2))
 
-  console.log("\n💾 Results saved to results.json")
+  console.log("\n Results saved to results.json")
   console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 }
 
 runAll().catch(err => {
-  console.error("💥 Fatal error:", err)
+  console.error(" Fatal error:", err)
   process.exit(1)
 })
